@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Math Mastery: The Ancient Way</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: #111827;
+      --bg-elevated: #1a2236;
+      --accent-gold: #d4a843;
+      --accent-gold-light: #e8c87a;
+      --accent-amber: #f59e0b;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border-subtle: rgba(255,255,255,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Math background particles */
+    .math-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .math-bg span {
+      position: absolute;
+      color: rgba(212, 168, 67, 0.04);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      color: #0a0e1a;
+      box-shadow: 0 4px 20px rgba(212, 168, 67, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 168, 67, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-gold-light);
+      border: 1.5px solid rgba(212, 168, 67, 0.35);
+    }
+    .btn-outline:hover {
+      background: rgba(212, 168, 67, 0.08);
+      border-color: var(--accent-gold);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      padding: 16px 0;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-gold-light);
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-gold-light); }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 24px 100px;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(212, 168, 67, 0.1);
+      border: 1px solid rgba(212, 168, 67, 0.2);
+      color: var(--accent-gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent-gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Section Base */
+    section { padding: 100px 0; position: relative; }
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 64px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-amber));
+      margin: 0 auto 24px;
+      border-radius: 2px;
+    }
+
+    /* Problem Section */
+    #problem { background: var(--bg-card); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .problem-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 40px 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .problem-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 168, 67, 0.2);
+    }
+    .problem-card .icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(212, 168, 67, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .problem-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .problem-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Solution Section */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .solution-content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 24px;
+      color: #fff;
+    }
+    .solution-content p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+    .laws-list {
+      list-style: none;
+    }
+    .laws-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .laws-list li:last-child { border-bottom: none; }
+    .law-number {
+      width: 36px; height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      color: #0a0e1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .law-text h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    .law-text p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--text-muted);
+    }
+    .solution-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .geometry-shape {
+      width: 320px; height: 320px;
+      border: 2px solid rgba(212, 168, 67, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: slowRotate 60s linear infinite;
+    }
+    .geometry-shape::before {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border: 2px solid rgba(212, 168, 67, 0.1);
+      border-radius: 50%;
+    }
+    .geometry-shape::after {
+      content: '';
+      position: absolute;
+      width: 120px; height: 120px;
+      border: 2px solid rgba(212, 168, 67, 0.08);
+      border-radius: 50%;
+    }
+    .geometry-inner {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: var(--accent-gold);
+      opacity: 0.3;
+    }
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Grade Series */
+    #series { background: var(--bg-card); }
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .grade-card {
+      background: var(--bg-elevated);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .grade-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 168, 67, 0.25);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .grade-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+    }
+    .grade-card.kinder::before { background: #10b981; }
+    .grade-card.g1-3::before { background: #3b82f6; }
+    .grade-card.g4-6::before { background: #8b5cf6; }
+    .grade-card.g7-9::before { background: #f59e0b; }
+    .grade-card.g10-12::before { background: #ef4444; }
+    .grade-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 16px;
+    }
+    .kinder .grade-icon { background: rgba(16, 185, 129, 0.1); }
+    .g1-3 .grade-icon { background: rgba(59, 130, 246, 0.1); }
+    .g4-6 .grade-icon { background: rgba(139, 92, 246, 0.1); }
+    .g7-9 .grade-icon { background: rgba(245, 158, 11, 0.1); }
+    .g10-12 .grade-icon { background: rgba(239, 68, 68, 0.1); }
+    .grade-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .grade-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .grade-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kinder .grade-tag { background: rgba(16, 185, 129, 0.1); color: #34d399; }
+    .g1-3 .grade-tag { background: rgba(59, 130, 246, 0.1); color: #60a5fa; }
+    .g4-6 .grade-tag { background: rgba(139, 92, 246, 0.1); color: #a78bfa; }
+    .g7-9 .grade-tag { background: rgba(245, 158, 11, 0.1); color: #fbbf24; }
+    .g10-12 .grade-tag { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+
+    /* Bonus Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(212, 168, 67, 0.2);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212,168,67,0.15), rgba(245,158,11,0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin: 0 auto 24px;
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Author/Mission */
+    #mission { background: var(--bg-card); }
+    .mission-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .mission-quote {
+      position: relative;
+      padding: 40px;
+      background: var(--bg-elevated);
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+    .mission-quote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--accent-gold);
+      opacity: 0.2;
+      position: absolute;
+      top: 10px; left: 20px;
+      line-height: 1;
+    }
+    .mission-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+    .mission-quote cite {
+      display: block;
+      margin-top: 24px;
+      color: var(--accent-gold-light);
+      font-style: normal;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .mission-content h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .mission-content p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+    .mission-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 32px;
+    }
+    .stat h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    .stat p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Email Capture */
+    .signup-section {
+      text-align: center;
+      padding: 80px 40px;
+      background: linear-gradient(135deg, rgba(212,168,67,0.08), rgba(245,158,11,0.05));
+      border-radius: 24px;
+      border: 1px solid rgba(212, 168, 67, 0.15);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .signup-section h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .signup-section p {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+    .signup-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .signup-form input {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .signup-form input:focus {
+      border-color: var(--accent-gold);
+    }
+    .signup-form input::placeholder { color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer .logo {
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .solution-grid, .mission-wrap {
+        grid-template-columns: 1fr;
+      }
+      .geometry-shape {
+        width: 240px; height: 240px;
+      }
+      .mission-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .signup-form { flex-direction: column; }
+      .signup-form input { width: 100%; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Math Background Elements -->
+  <div class="math-bg" id="mathBg"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">Mental Math Mastery</a>
+      <ul class="nav-links">
+        <li><a href="#problem">The Problem</a></li>
+        <li><a href="#solution">The Solution</a></li>
+        <li><a href="#series">Curriculum</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#mission">Mission</a></li>
+      </ul>
+      <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <span class="hero-badge">K-12 Curriculum</span>
+      <h1>Mental Math Mastery: The Ancient Way</h1>
+      <p>Rediscover the lost art of mental calculation. Train your mind to compute with speed, precision, and confidence — no calculator required.</p>
+      <div class="hero-buttons">
+        <a href="#series" class="btn btn-primary">Explore the Curriculum</a>
+        <a href="#signup" class="btn btn-outline">Start Your Journey</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll to explore &darr;</div>
+  </section>
+
+  <!-- The Problem -->
+  <section id="problem">
+    <div class="container">
+      <div class="section-header">
+        <div class="gold-line"></div>
+        <h2>The Problem</h2>
+        <p>Modern education has outsourced thinking to screens. The result? A generation that struggles with numbers.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="icon">&#128241;</div>
+          <h3>Cognitive Outsourcing</h3>
+          <p>Every tap on a calculator weakens neural pathways. Students stop estimating, stop checking, and stop understanding the math they produce.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">&#128200;</div>
+          <h3>Number Sense Decline</h3>
+          <p>Research shows a measurable drop in numerical fluency. Students can punch buttons but cannot recognize when an answer is absurdly wrong.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">&#9200;</div>
+          <h3>Speed Without Substance</h3>
+          <p>Test-prep culture teaches tricks for speed, but not deep understanding. The result is fragile knowledge that crumbles under pressure.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">&#127891;</div>
+          <h3>Lost Confidence</h3>
+          <p>Students who rely on devices develop math anxiety. Without the ability to verify mentally, they feel helpless without technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Solution -->
+  <section id="solution">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="solution-content">
+          <div class="gold-line" style="margin: 0 0 24px 0;"></div>
+          <h2>The Ancient Solution</h2>
+          <p>Long before calculators, mathematicians computed vast sums in their heads using structured mental frameworks. We have distilled these methods into five universal laws.</p>
+          <ul class="laws-list">
+            <li>
+              <span class="law-number">1</span>
+              <div class="law-text">
+                <h4>Law of Composition</h4>
+                <p>Break every problem into simpler, manageable pieces.</p>
+              </div>
+            </li>
+            <li>
+              <span class="law-number">2</span>
+              <div class="law-text">
+                <h4>Law of Substitution</h4>
+                <p>Replace difficult numbers with nearby friendly numbers.</p>
+              </div>
+            </li>
+            <li>
+              <span class="law-number">3</span>
+              <div class="law-text">
+                <h4>Law of Compensation</h4>
+                <p>Adjust after substitution to preserve accuracy.</p>
+              </div>
+            </li>
+            <li>
+              <span class="law-number">4</span>
+              <div class="law-text">
+                <h4>Law of Factorization</h4>
+                <p>See hidden factors and cancel before multiplying.</p>
+              </div>
+            </li>
+            <li>
+              <span class="law-number">5</span>
+              <div class="law-text">
+                <h4>Law of Anchoring</h4>
+                <p>Use reference points to estimate and verify instantly.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="solution-visual">
+          <div class="geometry-shape">
+            <div class="geometry-inner">&Sigma;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade-by-Grade Series -->
+  <section id="series">
+    <div class="container">
+      <div class="section-header">
+        <div class="gold-line"></div>
+        <h2>The Grade-by-Grade Series</h2>
+        <p>A complete K-12 pathway built for every stage of cognitive development.</p>
+      </div>
+      <div class="grade-grid">
+        <div class="grade-card kinder">
+          <div class="grade-icon">&#127775;</div>
+          <h3>Kindergarten</h3>
+          <p>Number recognition, subitizing, and early quantity sense through games and stories.</p>
+          <span class="grade-tag">Foundation</span>
+        </div>
+        <div class="grade-card g1-3">
+          <div class="grade-icon">&#128218;</div>
+          <h3>Grades 1-3</h3>
+          <p>Addition and subtraction mastery, place value intuition, and the first mental shortcuts.</p>
+          <span class="grade-tag">Elementary</span>
+        </div>
+        <div class="grade-card g4-6">
+          <div class="grade-icon">&#9889;</div>
+          <h3>Grades 4-6</h3>
+          <p>Multiplication fluency, division strategies, fractions visualization, and estimation power.</p>
+          <span class="grade-tag">Intermediate</span>
+        </div>
+        <div class="grade-card g7-9">
+          <div class="grade-icon">&#128170;</div>
+          <h3>Grades 7-9</h3>
+          <p>Algebraic mental models, percentage mastery, ratio reasoning, and square roots.</p>
+          <span class="grade-tag">Advanced</span>
+        </div>
+        <div class="grade-card g10-12">
+          <div class="grade-icon">&#127941;</div>
+          <h3>Grades 10-12</h3>
+          <p>Competition-level speed, mental logarithms, advanced factorization, and proof intuition.</p>
+          <span class="grade-tag">Mastery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bonus Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="gold-line"></div>
+        <h2>Beyond the Books</h2>
+        <p>Every volume includes built-in systems to keep students engaged and progressing.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128197;</div>
+          <h3>Daily Drills</h3>
+          <p>Five minutes every morning. Structured repetition that builds automaticity without boredom. Progress tracking built into every chapter.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129351;</div>
+          <h3>Belt & Rank System</h3>
+          <p>Students earn ranks as they progress — from White Belt to Grandmaster. Gamified milestones keep motivation high across years.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127970;</div>
+          <h3>Real-Life Scenarios</h3>
+          <p>Grocery bills, tip calculations, unit conversions, and mental budgeting. Every skill maps to a practical adult challenge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author / Mission -->
+  <section id="mission">
+    <div class="container">
+      <div class="mission-wrap">
+        <div class="mission-quote">
+          <blockquote>We do not train students to calculate. We train students to think.</blockquote>
+          <cite>— The Mental Math Mastery Mission</cite>
+        </div>
+        <div class="mission-content">
+          <div class="gold-line" style="margin: 0 0 24px 0;"></div>
+          <h2>Built on a Single Belief</h2>
+          <p>Mental Math Mastery was born from a simple observation: the students who excel in mathematics are not the ones with the best calculators, but the ones with the deepest number sense.</p>
+          <p>Our curriculum resurrects ancient techniques used by merchants, astronomers, and scholars — methods refined over millennia and now adapted for the modern classroom.</p>
+          <div class="mission-stats">
+            <div class="stat">
+              <h4>5</h4>
+              <p>Universal Laws</p>
+            </div>
+            <div class="stat">
+              <h4>13</h4>
+              <p>Grade Levels</p>
+            </div>
+            <div class="stat">
+              <h4>&infin;</h4>
+              <p>Possibilities</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Capture -->
+  <section id="signup">
+    <div class="container">
+      <div class="signup-section">
+        <h2>Coming Soon</h2>
+        <p>Be the first to know when the Mental Math Mastery series launches. Join the early list for exclusive previews and educator resources.</p>
+        <form class="signup-form" onsubmit="event.preventDefault(); alert('Thank you for your interest! We will notify you when the curriculum launches.');">
+          <input type="email" placeholder="Enter your email address" required>
+          <button type="submit" class="btn btn-primary">Get Notified</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <span class="logo">Mental Math Mastery</span>
+      <p>&copy; 2025 Mental Math Mastery. All rights reserved. The Ancient Way, Modern Mind.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Generate floating math symbols
+    const symbols = ['π', 'Σ', '√', '∞', '∫', '≈', '÷', '×', '±', '∴', '∝', '∂'];
+    const mathBg = document.getElementById('mathBg');
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement('span');
+      span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.top = Math.random() * 100 + '%';
+      span.style.fontSize = (Math.random() * 40 + 20) + 'px';
+      span.style.animation = `float ${Math.random() * 10 + 10}s ease-in-out infinite`;
+      span.style.animationDelay = `-${Math.random() * 10}s`;
+      mathBg.appendChild(span);
+    }
+
+    // Add float keyframes dynamically
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
